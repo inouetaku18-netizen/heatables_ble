@@ -23,6 +23,7 @@ import 'src/models/capabilities/system_device.dart';
 import 'src/models/devices/discovered_device.dart';
 import 'src/models/devices/open_ring_factory.dart';
 import 'src/models/devices/wearable.dart';
+import 'src/models/devices/calmables_wearable.dart';
 
 export 'src/models/devices/discovered_device.dart';
 export 'src/models/devices/wearable.dart';
@@ -35,8 +36,6 @@ export 'src/managers/wearable_disconnect_notifier.dart';
 
 export 'src/models/capabilities/device_firmware_version.dart'
     hide DeviceFirmwareVersionNumberExt;
-export 'src/models/capabilities/fota_capability.dart';
-export 'src/models/capabilities/fota_slot_info_capability.dart';
 export 'src/models/capabilities/device_hardware_version.dart';
 export 'src/models/capabilities/device_identifier.dart';
 export 'src/models/capabilities/battery_level.dart';
@@ -115,6 +114,7 @@ class WearableManager {
     DevKitFactory(),
     OpenRingFactory(),
     EsenseFactory(),
+    CalmablesFactory(),
   ];
 
   factory WearableManager() {
@@ -169,7 +169,8 @@ class WearableManager {
   }
 
   /// Returns an unmodifiable list of the currently registered wearable factories.
-  List<WearableFactory> get wearableFactories => List.unmodifiable(_wearableFactories);
+  List<WearableFactory> get wearableFactories =>
+      List.unmodifiable(_wearableFactories);
 
   /// Starts scanning for BLE devices.
   /// If `checkAndRequestPermissions` is true, it will check and request the necessary
@@ -292,10 +293,10 @@ class WearableManager {
       ConnectionFailedException _ =>
         'Failed to connect to device "$normalizedDeviceName". Please try again.',
       _ => _normalizeDeviceNameInMessage(
-        message: e.toString(),
-        rawDeviceName: deviceName,
-        normalizedDeviceName: normalizedDeviceName,
-      ),
+          message: e.toString(),
+          rawDeviceName: deviceName,
+          normalizedDeviceName: normalizedDeviceName,
+        ),
     };
   }
 
